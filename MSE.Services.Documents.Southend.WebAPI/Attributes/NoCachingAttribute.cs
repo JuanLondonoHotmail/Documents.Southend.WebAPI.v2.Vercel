@@ -1,23 +1,15 @@
-﻿using System;
-using System.Web;
-using System.Web.Mvc;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Mvc.Filters;
 
-namespace MSE.Services.Documents.Southend.WebAPI.Attributes
+namespace MSE.Services.Documents.Southend.WebAPI.Attributes;
+
+public sealed class NoCachingAttribute : ActionFilterAttribute
 {
-    /// <summary>
-    /// Prevent client side caching; mostly used on Json methods.
-    /// </summary>
-    [AttributeUsage(AttributeTargets.Class | AttributeTargets.Method)]
-    public sealed class NoCachingAttribute : ActionFilterAttribute
+    public override async Task OnActionExecutionAsync(ActionExecutingContext context, ActionExecutionDelegate next)
     {
-        public override void OnResultExecuting(ResultExecutingContext filterContext)
-        {
-            filterContext.HttpContext.Response.Cache.SetExpires(DateTime.UtcNow.AddDays(-1));
-            filterContext.HttpContext.Response.Cache.SetValidUntilExpires(false);
-            filterContext.HttpContext.Response.Cache.SetRevalidation(HttpCacheRevalidation.AllCaches);
-            filterContext.HttpContext.Response.Cache.SetCacheability(HttpCacheability.NoCache);
-            filterContext.HttpContext.Response.Cache.SetNoStore();
-            base.OnResultExecuting(filterContext);
-        }
+        context.HttpContext.Response.Headers["Cache-Control"] = "no-store, no-cache, must-revalidate";
+        context.HttpContext.Response.Headers["Pragma"] = "no-cache";
+        context.HttpContext.Response.Headers["Expires"] = "0";
+        await next();
     }
 }

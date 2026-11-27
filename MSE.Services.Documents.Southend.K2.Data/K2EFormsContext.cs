@@ -1,11 +1,12 @@
 namespace MSB.EForms.K2.Data
 {
+    using System;
     using System.Data.Entity;
 
     public partial class K2EFormsContext : DbContext
     {
         public K2EFormsContext()
-            : base("name=K2EFormsContext")
+            : base(Environment.GetEnvironmentVariable("ConnectionStrings__K2EFormsContext") ?? throw new InvalidOperationException("Set the ConnectionStrings__K2EFormsContext environment variable."))
         {
         }
 

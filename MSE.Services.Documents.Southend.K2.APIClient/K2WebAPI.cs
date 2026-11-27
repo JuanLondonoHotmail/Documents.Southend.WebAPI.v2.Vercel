@@ -3,12 +3,13 @@ using System;
 using System.Collections.Generic;
 using System.Net.Http;
 using System.Net.Http.Headers;
-using System.Web.Script.Serialization;
+using System.Text.Json;
 
 namespace MSE.Services.Documents.Southend.K2.APIClient
 {
     public class K2WebAPI : IK2API
     {
+        private static readonly JsonSerializerOptions JsonOptions = new() { PropertyNameCaseInsensitive = true };
         private readonly string _apiBaseAddress;
         private readonly string _apiBaseRoute;
 
@@ -34,11 +35,9 @@ namespace MSE.Services.Documents.Southend.K2.APIClient
                     client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
                     HttpResponseMessage response = client.GetAsync(_apiBaseRoute + CallingUrI).Result;
 
-                    JavaScriptSerializer jsonSerializer = new JavaScriptSerializer();
-
                     if (response.IsSuccessStatusCode)
                     {
-                        documents = jsonSerializer.Deserialize<List<Document>>(response.Content.ReadAsStringAsync().Result);
+                        documents = JsonSerializer.Deserialize<List<Document>>(response.Content.ReadAsStringAsync().Result, JsonOptions) ?? new List<Document>();
                     }
                     else
                     {
@@ -71,11 +70,9 @@ namespace MSE.Services.Documents.Southend.K2.APIClient
                     client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
                     HttpResponseMessage response = client.GetAsync(_apiBaseRoute + CallingUrI).Result;
 
-                    JavaScriptSerializer jsonSerializer = new JavaScriptSerializer();
-
                     if (response.IsSuccessStatusCode)
                     {
-                        document = jsonSerializer.Deserialize<DocumentData>(response.Content.ReadAsStringAsync().Result);
+                        document = JsonSerializer.Deserialize<DocumentData>(response.Content.ReadAsStringAsync().Result, JsonOptions) ?? new DocumentData();
                     }
                     else
                     {

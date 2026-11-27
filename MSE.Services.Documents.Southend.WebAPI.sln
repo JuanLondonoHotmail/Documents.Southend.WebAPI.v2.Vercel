@@ -3,12 +3,6 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 16
 VisualStudioVersion = 16.0.29613.14
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Common", "Common", "{591B7943-C3C7-4749-B06A-B35213E97A42}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MSB.Common.Model", "..\Acute Care Portal\MSB.Common.Model\MSB.Common.Model.csproj", "{357BF542-0D99-4CF7-A75A-38201F726B8A}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MSB.Common.Services.Logging", "..\Acute Care Portal\MSB.Common.Services.Logging\MSB.Common.Services.Logging.csproj", "{5721508F-0A7D-45D2-88A3-915F53AC977A}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MSE.Services.Documents.Southend.Services", "MSE.Services.Documents.Southend.Services\MSE.Services.Documents.Southend.Services.csproj", "{6BE361F1-CE6C-49FC-8DA6-57C10D3C48F4}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MSE.Services.Documents.Southend.CEDPortal.Data", "MSE.Services.Documents.Southend.CEDPortal.Data\MSE.Services.Documents.Southend.CEDPortal.Data.csproj", "{A1122EE4-207E-446A-8C5C-E1CC7306021F}"
@@ -29,8 +23,6 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MSE.Services.Documents.Sout
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MSE.Services.Documents.Southend.Security", "MSE.Services.Documents.Southend.Security\MSE.Services.Documents.Southend.Security.csproj", "{EF060F4B-6A2F-4377-BEE4-DDF43AA61D96}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MSB.Common.Services.Serialization", "..\Acute Care Portal\MSB.Common.Services.Serialization\MSB.Common.Services.Serialization.csproj", "{99D5DE9D-6F25-4F6E-9DAD-F848A968D2CF}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MSE.Services.Documents.Southend.IOC", "MSE.Services.Documents.Southend.IOC\MSE.Services.Documents.Southend.IOC.csproj", "{72F4ACA6-A860-4ABE-8FE0-86497853D528}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MSE.Services.Documents.Southend.Logging", "MSE.Services.Documents.Southend.Logging\MSE.Services.Documents.Southend.Logging.csproj", "{DE5E66A7-8E0E-4951-9FEA-B03CDFAFD593}"
@@ -43,8 +35,6 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MSE.Services.Documents.Sout
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MSE.Services.Documents.Southend.Common.Model", "MSE.Services.Documents.Southend.Common.Model\MSE.Services.Documents.Southend.Common.Model.csproj", "{5D32A272-8A88-454F-A9CE-C96A2DCBAD0C}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MSB.Services.Documents.API.Contracts", "..\Acute Care Portal\MSB.Services.Documents.API.Contracts\MSB.Services.Documents.API.Contracts.csproj", "{933425CE-69F6-46AD-802D-A51D055A13C2}"
-EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -52,18 +42,6 @@ Global
 		UAT|Any CPU = UAT|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{357BF542-0D99-4CF7-A75A-38201F726B8A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{357BF542-0D99-4CF7-A75A-38201F726B8A}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{357BF542-0D99-4CF7-A75A-38201F726B8A}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{357BF542-0D99-4CF7-A75A-38201F726B8A}.Release|Any CPU.Build.0 = Release|Any CPU
-		{357BF542-0D99-4CF7-A75A-38201F726B8A}.UAT|Any CPU.ActiveCfg = UAT|Any CPU
-		{357BF542-0D99-4CF7-A75A-38201F726B8A}.UAT|Any CPU.Build.0 = UAT|Any CPU
-		{5721508F-0A7D-45D2-88A3-915F53AC977A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{5721508F-0A7D-45D2-88A3-915F53AC977A}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{5721508F-0A7D-45D2-88A3-915F53AC977A}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{5721508F-0A7D-45D2-88A3-915F53AC977A}.Release|Any CPU.Build.0 = Release|Any CPU
-		{5721508F-0A7D-45D2-88A3-915F53AC977A}.UAT|Any CPU.ActiveCfg = UAT|Any CPU
-		{5721508F-0A7D-45D2-88A3-915F53AC977A}.UAT|Any CPU.Build.0 = UAT|Any CPU
 		{6BE361F1-CE6C-49FC-8DA6-57C10D3C48F4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{6BE361F1-CE6C-49FC-8DA6-57C10D3C48F4}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{6BE361F1-CE6C-49FC-8DA6-57C10D3C48F4}.Release|Any CPU.ActiveCfg = Release|Any CPU
@@ -124,12 +102,6 @@ Global
 		{EF060F4B-6A2F-4377-BEE4-DDF43AA61D96}.Release|Any CPU.Build.0 = Release|Any CPU
 		{EF060F4B-6A2F-4377-BEE4-DDF43AA61D96}.UAT|Any CPU.ActiveCfg = Release|Any CPU
 		{EF060F4B-6A2F-4377-BEE4-DDF43AA61D96}.UAT|Any CPU.Build.0 = Release|Any CPU
-		{99D5DE9D-6F25-4F6E-9DAD-F848A968D2CF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{99D5DE9D-6F25-4F6E-9DAD-F848A968D2CF}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{99D5DE9D-6F25-4F6E-9DAD-F848A968D2CF}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{99D5DE9D-6F25-4F6E-9DAD-F848A968D2CF}.Release|Any CPU.Build.0 = Release|Any CPU
-		{99D5DE9D-6F25-4F6E-9DAD-F848A968D2CF}.UAT|Any CPU.ActiveCfg = UAT|Any CPU
-		{99D5DE9D-6F25-4F6E-9DAD-F848A968D2CF}.UAT|Any CPU.Build.0 = UAT|Any CPU
 		{72F4ACA6-A860-4ABE-8FE0-86497853D528}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{72F4ACA6-A860-4ABE-8FE0-86497853D528}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{72F4ACA6-A860-4ABE-8FE0-86497853D528}.Release|Any CPU.ActiveCfg = Release|Any CPU
@@ -166,21 +138,9 @@ Global
 		{5D32A272-8A88-454F-A9CE-C96A2DCBAD0C}.Release|Any CPU.Build.0 = Release|Any CPU
 		{5D32A272-8A88-454F-A9CE-C96A2DCBAD0C}.UAT|Any CPU.ActiveCfg = Release|Any CPU
 		{5D32A272-8A88-454F-A9CE-C96A2DCBAD0C}.UAT|Any CPU.Build.0 = Release|Any CPU
-		{933425CE-69F6-46AD-802D-A51D055A13C2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{933425CE-69F6-46AD-802D-A51D055A13C2}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{933425CE-69F6-46AD-802D-A51D055A13C2}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{933425CE-69F6-46AD-802D-A51D055A13C2}.Release|Any CPU.Build.0 = Release|Any CPU
-		{933425CE-69F6-46AD-802D-A51D055A13C2}.UAT|Any CPU.ActiveCfg = Debug|Any CPU
-		{933425CE-69F6-46AD-802D-A51D055A13C2}.UAT|Any CPU.Build.0 = Debug|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
-	EndGlobalSection
-	GlobalSection(NestedProjects) = preSolution
-		{357BF542-0D99-4CF7-A75A-38201F726B8A} = {591B7943-C3C7-4749-B06A-B35213E97A42}
-		{5721508F-0A7D-45D2-88A3-915F53AC977A} = {591B7943-C3C7-4749-B06A-B35213E97A42}
-		{99D5DE9D-6F25-4F6E-9DAD-F848A968D2CF} = {591B7943-C3C7-4749-B06A-B35213E97A42}
-		{933425CE-69F6-46AD-802D-A51D055A13C2} = {591B7943-C3C7-4749-B06A-B35213E97A42}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {86954716-DE82-4483-92E2-E952C4859EA6}

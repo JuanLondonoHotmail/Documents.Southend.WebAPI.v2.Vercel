@@ -1,12 +1,13 @@
 namespace MSB.ACPM.Document.Data.Context
 {
     using Models;
+    using System;
     using System.Data.Entity;
 
     public partial class CEDMContext : DbContext
     {
         public CEDMContext()
-            : base("name=CEDM")
+            : base(Environment.GetEnvironmentVariable("ConnectionStrings__CEDM") ?? throw new InvalidOperationException("Set the ConnectionStrings__CEDM environment variable."))
         {
             Database.SetInitializer<CEDMContext>(null);
         }

@@ -5,7 +5,6 @@ using MSE.Services.Documents.Southend.Converters;
 using MSE.Services.Documents.Southend.Security;
 using System;
 using System.Collections.Generic;
-using System.Configuration;
 using System.Data.Entity;
 using System.IO;
 using System.Linq;
@@ -55,84 +54,44 @@ namespace MSE.Services.Documents.Southend.CEDM.Repository
             if (!document.SharePath.EndsWith("\\"))
                 document.SharePath += "\\";
 
-            string FileName = ConfigurationManager.AppSettings["CEDM_FileShare"] + document.SharePath + document.Filename;
+            string FileName = Environment.GetEnvironmentVariable("CEDM_FileShare") + document.SharePath + document.Filename;
 
             string FileExtension = document.Filename.Split('.').LastOrDefault().ToUpper();
 
             if (FileName != string.Empty)
             {
-                string FileManagerAccount = ConfigurationManager.AppSettings["FileManagerAccount"];
-                string FileManagerPassword = ConfigurationManager.AppSettings["FileManagerPassword"];
-                string FileManagerDomain = ConfigurationManager.AppSettings["FileManagerDomain"];
+                string FileManagerAccount = Environment.GetEnvironmentVariable("FileManagerAccount");
+                string FileManagerPassword = Environment.GetEnvironmentVariable("FileManagerPassword");
+                string FileManagerDomain = Environment.GetEnvironmentVariable("FileManagerDomain");
 
-                bool isImpersonationRequired = !string.IsNullOrWhiteSpace(FileManagerAccount);
-                bool isDocumentAccessConfigured = !isImpersonationRequired;
-                ImpersonateUser userFileMgmtAccount = new ImpersonateUser();
+                if (!File.Exists(FileName))
+                    throw new FileNotFoundException("Could not find the file specified.", FileName);
 
-                if (isImpersonationRequired)
+                byte[] bytes;
+                if (string.IsNullOrWhiteSpace(FileManagerAccount))
                 {
-                    isDocumentAccessConfigured = userFileMgmtAccount.impersonateValidUser(FileManagerAccount, FileManagerDomain, FileManagerPassword);
+                    bytes = File.ReadAllBytes(FileName);
+                }
+                else if (!ImpersonateUser.TryRunAs(
+                    FileManagerAccount,
+                    FileManagerDomain,
+                    FileManagerPassword,
+                    () => File.ReadAllBytes(FileName),
+                    out bytes))
+                {
+                    throw new InvalidOperationException("Could not retrieve the file with the configured file-manager account.");
                 }
 
-                if (isDocumentAccessConfigured)
+                if (FileExtension.Equals("PDF", StringComparison.OrdinalIgnoreCase))
                 {
-                    if (File.Exists(FileName))
-                    {
-                        FileInfo oFile = new FileInfo(FileName);
-                        using (FileStream fsSource = oFile.OpenRead())
-                        {
-                            byte[] bytes = new byte[fsSource.Length];
-
-                            int numBytesToRead = (int)fsSource.Length;
-                            int numBytesRead = 0;
-
-                            while (numBytesToRead > 0)
-                            {
-                                // Read may return anything from 0 to numBytesToRead.
-                                int n = fsSource.Read(bytes, numBytesRead, numBytesToRead);
-
-                                // Break when the end of the file is reached.
-                                if (n == 0)
-                                    break;
-
-                                numBytesRead += n;
-                                numBytesToRead -= n;
-                            }
-
-
-                            if (FileExtension.ToUpper().Contains("PDF"))
-                            {
-                                retVal = bytes;
-                            }
-                            else
-                            {
-                                var result = _documentConverter.DocumentToPDF(bytes, FileExtension);
-                                if (result.Key)
-                                {
-                                    retVal = result.Value;
-                                }
-                                else
-                                {
-                                    throw new Exception("Could not convert document to PDF");
-                                }
-
-                            }
-                            fsSource.Dispose();
-                        }
-                    }
-                    else
-                    {
-                        throw new FileNotFoundException("Could not find the file specified. " + FileName, FileName);
-                    }
+                    retVal = bytes;
                 }
                 else
                 {
-                    throw new Exception("Could not retrieve the file - user impersonation failed");
-                }
-
-                if (isImpersonationRequired)
-                {
-                    userFileMgmtAccount.undoImpersonation();
+                    var result = _documentConverter.DocumentToPDF(bytes, FileExtension);
+                    if (!result.Key)
+                        throw new InvalidOperationException("Could not convert document to PDF.");
+                    retVal = result.Value;
                 }
             }
             else

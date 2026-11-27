@@ -1,7 +1,6 @@
 ﻿using MSB.Common.Services.Logging.Interfaces;
 using MSB.Common.Services.Logging.Models;
 using System;
-using System.Configuration;
 using System.Collections.Generic;
 using System.IO;
 using System.Net.Http;
@@ -109,8 +108,8 @@ namespace MSE.Services.Documents.Southend.Converters
                     using (var content =
                         new MultipartFormDataContent())
                     {
-                        var apiKey = System.Configuration.ConfigurationManager.AppSettings["ConverterAPIKey"]?.ToString();
-                        var apiValue = System.Configuration.ConfigurationManager.AppSettings["ConverterAPIValue"]?.ToString();
+var apiKey = Environment.GetEnvironmentVariable("ConverterAPIKey");
+            var apiValue = Environment.GetEnvironmentVariable("ConverterAPIValue");
                         client.DefaultRequestHeaders.Add(apiKey, apiValue);
                         content.Add(new StreamContent(new MemoryStream(document)), "file", "document." + fileExtension);
                         var message = client.PostAsync(_apiBaseAddress + _apiBaseRoute + "converttopdfsouthendacp?extension=" + fileExtension, content).Result;

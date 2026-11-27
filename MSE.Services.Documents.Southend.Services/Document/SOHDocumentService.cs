@@ -21,7 +21,7 @@ namespace MSE.Services.Documents.Southend.Services.Document
         private readonly ISpecialityTypeService _specialityService;
         private readonly ISystemRecordTypeService _recordTypeService;
 
-        private UnityServiceLocatorAdapter _container { get; set; }
+        private ServiceProviderLocatorAdapter _container { get; set; }
 
         private readonly string _systemName;
 
@@ -49,7 +49,7 @@ namespace MSE.Services.Documents.Southend.Services.Document
             _recordTypeService = recordTypeService;
 
             _systemName = systemResolver.GetSystemName();
-            _container = new UnityServiceLocatorAdapter(containerResolver.Resolve());
+            _container = new ServiceProviderLocatorAdapter(containerResolver.Resolve());
 
         }
 

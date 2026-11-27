@@ -3,7 +3,6 @@ using MSE.Services.Documents.Southend.CEDPortal.Repository;
 using MSE.Services.Documents.Southend.Security;
 using System;
 using System.Collections.Generic;
-using System.Configuration;
 using System.Linq;
 
 namespace MSE.Services.Documents.Southend.Services.ReportIT

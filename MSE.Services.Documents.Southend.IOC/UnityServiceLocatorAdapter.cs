@@ -1,30 +1,19 @@
-﻿using CommonServiceLocator;
-using Microsoft.Practices.Unity;
-using System;
-using System.Collections.Generic;
+﻿using System;
+using Microsoft.Extensions.DependencyInjection;
 
-namespace MSE.Services.Documents.Southend.IOC
+namespace MSE.Services.Documents.Southend.IOC;
+
+public sealed class ServiceProviderLocatorAdapter
 {
-    /// <summary>
-    ///  Unity Service Locator Adapter allows code to resolve Type and Named dependancies.
-    /// </summary>
-    public class UnityServiceLocatorAdapter : ServiceLocatorImplBase
+    private readonly IServiceProvider _serviceProvider;
+
+    public ServiceProviderLocatorAdapter(IServiceProvider serviceProvider)
     {
-        private readonly IUnityContainer _unityContainer;
+        _serviceProvider = serviceProvider;
+    }
 
-        public UnityServiceLocatorAdapter(IUnityContainer unityContainer)
-        {
-            _unityContainer = unityContainer;
-        }
-
-        protected override object DoGetInstance(Type serviceType, string key)
-        {
-            return _unityContainer.Resolve(serviceType, key);
-        }
-
-        protected override IEnumerable<object> DoGetAllInstances(Type serviceType)
-        {
-            return _unityContainer.ResolveAll(serviceType);
-        }
+    public T GetInstance<T>(string key) where T : notnull
+    {
+        return _serviceProvider.GetRequiredKeyedService<T>(key);
     }
 }

@@ -1,6 +1,7 @@
 namespace MSE.Services.Documents.Southend.CEDPortal.Data
 {
     using Models;
+    using System;
     using System.Data.Entity;
     /// <summary>
     /// CED Document Context for access to CED Document Store
@@ -8,7 +9,7 @@ namespace MSE.Services.Documents.Southend.CEDPortal.Data
     public partial class CEDDocuments : DbContext
     {
         public CEDDocuments()
-            : base("name=CEDDocuments")
+            : base(Environment.GetEnvironmentVariable("ConnectionStrings__CEDDocuments") ?? throw new InvalidOperationException("Set the ConnectionStrings__CEDDocuments environment variable."))
         {
             Database.SetInitializer<CEDDocuments>(null);
         }

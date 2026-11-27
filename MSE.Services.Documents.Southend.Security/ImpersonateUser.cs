@@ -1,74 +1,42 @@
-﻿using System;
+using System;
 using System.Runtime.InteropServices;
 using System.Security.Principal;
+using Microsoft.Win32.SafeHandles;
 
-namespace MSE.Services.Documents.Southend.Security
+namespace MSE.Services.Documents.Southend.Security;
+
+public static class ImpersonateUser
 {
-    public class ImpersonateUser
+    private const int Logon32LogonInteractive = 2;
+    private const int Logon32ProviderDefault = 0;
+
+    [DllImport("advapi32.dll", EntryPoint = "LogonUserW", CharSet = CharSet.Unicode, SetLastError = true)]
+    private static extern bool LogonUser(
+        string userName,
+        string domain,
+        string password,
+        int logonType,
+        int logonProvider,
+        out SafeAccessTokenHandle token);
+
+    public static bool TryRunAs<T>(string userName, string domain, string password, Func<T> action, out T result)
     {
-        #region Impersonation Data
-
-        public const int LOGON32_LOGON_INTERACTIVE = 2;
-        public const int LOGON32_PROVIDER_DEFAULT = 0;
-
-        WindowsImpersonationContext impersonationContext;
-
-        [DllImport("advapi32.dll")]
-        public static extern int LogonUserA(String lpszUserName,
-            String lpszDomain,
-            String lpszPassword,
-            int dwLogonType,
-            int dwLogonProvider,
-            ref IntPtr phToken);
-
-        [DllImport("advapi32.dll", CharSet = CharSet.Auto, SetLastError = true)]
-        public static extern int DuplicateToken(IntPtr hToken,
-            int impersonationLevel,
-            ref IntPtr hNewToken);
-
-        [DllImport("advapi32.dll", CharSet = CharSet.Auto, SetLastError = true)]
-        public static extern bool RevertToSelf();
-
-        [DllImport("kernel32.dll", CharSet = CharSet.Auto)]
-        public static extern bool CloseHandle(IntPtr handle);
-
-        #endregion
-
-        public bool impersonateValidUser(String userName, String domain, String password)
+        result = default;
+        if (!OperatingSystem.IsWindows() || !LogonUser(
+                userName,
+                domain,
+                password,
+                Logon32LogonInteractive,
+                Logon32ProviderDefault,
+                out var token))
         {
-            WindowsIdentity tempWindowsIdentity;
-            IntPtr token = IntPtr.Zero;
-            IntPtr tokenDuplicate = IntPtr.Zero;
-
-            if (RevertToSelf())
-            {
-                if (LogonUserA(userName, domain, password, LOGON32_LOGON_INTERACTIVE,
-                    LOGON32_PROVIDER_DEFAULT, ref token) != 0)
-                {
-                    if (DuplicateToken(token, 2, ref tokenDuplicate) != 0)
-                    {
-                        tempWindowsIdentity = new WindowsIdentity(tokenDuplicate);
-                        impersonationContext = tempWindowsIdentity.Impersonate();
-                        if (impersonationContext != null)
-                        {
-                            CloseHandle(token);
-                            CloseHandle(tokenDuplicate);
-                            return true;
-                        }
-                    }
-                }
-            }
-            if (token != IntPtr.Zero)
-                CloseHandle(token);
-            if (tokenDuplicate != IntPtr.Zero)
-                CloseHandle(tokenDuplicate);
             return false;
         }
 
-        public void undoImpersonation()
+        using (token)
         {
-            if(impersonationContext != null)
-                impersonationContext.Undo();
+            result = WindowsIdentity.RunImpersonated(token, action);
+            return true;
         }
     }
 }

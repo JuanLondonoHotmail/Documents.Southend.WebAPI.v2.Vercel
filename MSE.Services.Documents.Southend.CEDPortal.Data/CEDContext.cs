@@ -1,6 +1,7 @@
 namespace MSE.Services.Documents.Southend.CEDPortal.Data
 {
     using Models;
+    using System;
     using System.Data.Entity;
 
     /// <summary>
@@ -9,7 +10,7 @@ namespace MSE.Services.Documents.Southend.CEDPortal.Data
     public partial class CEDContext : DbContext
     {
         public CEDContext()
-            : base("name=CEDContext")
+            : base(Environment.GetEnvironmentVariable("ConnectionStrings__CEDContext") ?? throw new InvalidOperationException("Set the ConnectionStrings__CEDContext environment variable."))
         {
             Database.SetInitializer<CEDContext>(null);
         }

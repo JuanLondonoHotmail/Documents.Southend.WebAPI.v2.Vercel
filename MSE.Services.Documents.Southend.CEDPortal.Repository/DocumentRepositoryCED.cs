@@ -1,7 +1,6 @@
 ﻿using MSE.Services.Documents.Southend.CEDPortal.Models;
 using System;
 using System.Collections.Generic;
-using System.Configuration;
 using System.Data.Entity;
 using System.IO;
 using System.Linq;
@@ -78,67 +77,25 @@ namespace MSE.Services.Documents.Southend.CEDPortal.Repository
                 FileName = sharePath + FileName;
             }
 
-            if (FileName != string.Empty)
+            if (string.IsNullOrEmpty(FileName))
+                throw new IOException("File information was not given to be able to retrieve this file.");
+
+            string fileManagerAccount = Environment.GetEnvironmentVariable("FileManagerAccount");
+            string fileManagerPassword = Environment.GetEnvironmentVariable("FileManagerPassword");
+            string fileManagerDomain = Environment.GetEnvironmentVariable("FileManagerDomain");
+
+            if (!File.Exists(FileName))
+                throw new FileNotFoundException("Could not find the file specified.", FileName);
+
+            if (string.IsNullOrWhiteSpace(fileManagerAccount)
+                || !ImpersonateUser.TryRunAs(
+                    fileManagerAccount,
+                    fileManagerDomain,
+                    fileManagerPassword,
+                    () => File.ReadAllBytes(FileName),
+                    out retVal))
             {
-                ImpersonateUser userFileMgmtAccount = new ImpersonateUser();
-
-                string FileManagerAccount = ConfigurationManager.AppSettings["FileManagerAccount"];
-                string FileManagerPassword = ConfigurationManager.AppSettings["FileManagerPassword"];
-                string FileManagerDomain = ConfigurationManager.AppSettings["FileManagerDomain"];
-
-                bool success = userFileMgmtAccount.impersonateValidUser(FileManagerAccount, FileManagerDomain, FileManagerPassword);
-
-                if (success)
-                {
-                    if (File.Exists(FileName))
-                    {
-                        FileInfo oFile = new FileInfo(FileName);
-                        using (FileStream fsSource = oFile.OpenRead())
-                        {
-                            byte[] bytes = new byte[fsSource.Length];
-
-                            int numBytesToRead = (int)fsSource.Length;
-                            int numBytesRead = 0;
-
-                            while (numBytesToRead > 0)
-                            {
-                                // Read may return anything from 0 to numBytesToRead.
-                                int n = fsSource.Read(bytes, numBytesRead, numBytesToRead);
-
-                                // Break when the end of the file is reached.
-                                if (n == 0)
-                                    break;
-
-                                numBytesRead += n;
-                                numBytesToRead -= n;
-                            }
-
-                            if (document.FileExtension.ToUpper().Contains("PDF"))
-                            {
-                                retVal = bytes;
-                            }
-                            else
-                            {
-                                retVal = bytes;// MakePDF(FileName, document.FileExtension);
-                            }
-                            fsSource.Dispose();
-                        }
-                    }
-                    else
-                    {
-                        throw new FileNotFoundException("Could not find the file specified. " + FileName, FileName);
-                    }
-                }
-                else
-                {
-                    throw new Exception("Could not retrieve the file - user impersonation failed");
-                }
-
-                userFileMgmtAccount.undoImpersonation();
-            }
-            else
-            {
-                throw new IOException("File information was not given to be able to retrieve this file");
+                throw new InvalidOperationException("Could not retrieve the file with the configured file-manager account.");
             }
 
             return new DocumentData()

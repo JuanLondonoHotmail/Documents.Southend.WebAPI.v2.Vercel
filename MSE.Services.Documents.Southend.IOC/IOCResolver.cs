@@ -1,12 +1,8 @@
-﻿using Microsoft.Practices.Unity;
+﻿using System;
 
-namespace MSE.Services.Documents.Southend.IOC
+namespace MSE.Services.Documents.Southend.IOC;
+
+public interface IOCResolver
 {
-    /// <summary>
-    /// Resolve the current IOC Container
-    /// </summary>
-    public interface IOCResolver
-    {
-        IUnityContainer Resolve();
-    }
+    IServiceProvider Resolve();
 }
