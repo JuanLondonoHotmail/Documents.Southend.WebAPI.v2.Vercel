@@ -1,0 +1,155 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{6BE361F1-CE6C-49FC-8DA6-57C10D3C48F4}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>MSE.Services.Documents.Southend.Services</RootNamespace>
+    <AssemblyName>MSE.Services.Documents.Southend.Services</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="CommonServiceLocator, Version=2.0.5.0, Culture=neutral, PublicKeyToken=489b6accfaf20ef0, processorArchitecture=MSIL">
+      <HintPath>..\packages\CommonServiceLocator.2.0.5\lib\net47\CommonServiceLocator.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.Unity, Version=4.0.0.0, Culture=neutral, PublicKeyToken=6d32ff45e0ccc69f, processorArchitecture=MSIL">
+      <HintPath>..\packages\Unity.4.0.1\lib\net45\Microsoft.Practices.Unity.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.Unity.Configuration, Version=4.0.0.0, Culture=neutral, PublicKeyToken=6d32ff45e0ccc69f, processorArchitecture=MSIL">
+      <HintPath>..\packages\Unity.4.0.1\lib\net45\Microsoft.Practices.Unity.Configuration.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.Unity.RegistrationByConvention, Version=4.0.0.0, Culture=neutral, PublicKeyToken=6d32ff45e0ccc69f, processorArchitecture=MSIL">
+      <HintPath>..\packages\Unity.4.0.1\lib\net45\Microsoft.Practices.Unity.RegistrationByConvention.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=12.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.12.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Serilog, Version=2.0.0.0, Culture=neutral, PublicKeyToken=24c2f752a8e58a10, processorArchitecture=MSIL">
+      <HintPath>..\packages\Serilog.2.9.0\lib\net46\Serilog.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=4.0.4.1, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.4.5.2\lib\netstandard2.0\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Threading.Tasks.Extensions.4.5.2\lib\netstandard2.0\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ValueTuple, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.ValueTuple.4.5.0\lib\net47\System.ValueTuple.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Unity.Abstractions, Version=4.0.0.0, Culture=neutral, PublicKeyToken=489b6accfaf20ef0, processorArchitecture=MSIL">
+      <HintPath>..\packages\Unity.Abstractions.4.0.0\lib\net47\Unity.Abstractions.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Document\IDocumentService.cs" />
+    <Compile Include="Document\Providers\CEDDocumentProvider.cs" />
+    <Compile Include="Document\Providers\CEDMDocumentProvider.cs" />
+    <Compile Include="Document\Providers\IDocumentProvider.cs" />
+    <Compile Include="Document\Providers\K2DocumentProvider.cs" />
+    <Compile Include="Document\SOHDocumentService.cs" />
+    <Compile Include="Logging\ILoggingService.cs" />
+    <Compile Include="Logging\LoggingService.cs" />
+    <Compile Include="PAS\CEDPASWebAPI.cs" />
+    <Compile Include="PAS\IPASAPI.cs" />
+    <Compile Include="PAS\PASWebAPI.cs" />
+    <Compile Include="Patient\IPatientService.cs" />
+    <Compile Include="Patient\SOHPatientService.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ReportIt\CEDDocumentReportingService.cs" />
+    <Compile Include="ReportIt\IDocumentReportingService.cs" />
+    <Compile Include="System\IPortalServiceProvidersService.cs" />
+    <Compile Include="System\ISpecialityTypeService.cs" />
+    <Compile Include="System\ISystemRecordTypeService.cs" />
+    <Compile Include="System\PortalServiceProvidersService.cs" />
+    <Compile Include="System\SpecialityTypeService.cs" />
+    <Compile Include="System\SystemRecordTypeService.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Acute Care Portal\MSB.Common.Model\MSB.Common.Model.csproj">
+      <Project>{357bf542-0d99-4cf7-a75a-38201f726b8a}</Project>
+      <Name>MSB.Common.Model</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Acute Care Portal\MSB.Common.Services.Logging\MSB.Common.Services.Logging.csproj">
+      <Project>{5721508f-0a7d-45d2-88a3-915f53ac977a}</Project>
+      <Name>MSB.Common.Services.Logging</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Acute Care Portal\MSB.Common.Services.Serialization\MSB.Common.Services.Serialization.csproj">
+      <Project>{99d5de9d-6f25-4f6e-9dad-f848a968d2cf}</Project>
+      <Name>MSB.Common.Services.Serialization</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\MSE.Services.Documents.Southend.CEDM.Models\MSE.Services.Documents.Southend.CEDM.Models.csproj">
+      <Project>{74CFF80C-8F71-458C-B0B3-69EE90D9AA60}</Project>
+      <Name>MSE.Services.Documents.Southend.CEDM.Models</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\MSE.Services.Documents.Southend.CEDM.Repository\MSE.Services.Documents.Southend.CEDM.Repository.csproj">
+      <Project>{69ad1529-1896-474e-b777-2c3db18df0e5}</Project>
+      <Name>MSE.Services.Documents.Southend.CEDM.Repository</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\MSE.Services.Documents.Southend.CEDPortal.Data\MSE.Services.Documents.Southend.CEDPortal.Data.csproj">
+      <Project>{a1122ee4-207e-446a-8c5c-e1cc7306021f}</Project>
+      <Name>MSE.Services.Documents.Southend.CEDPortal.Data</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\MSE.Services.Documents.Southend.CEDPortal.Models\MSE.Services.Documents.Southend.CEDPortal.Models.csproj">
+      <Project>{AF183E70-413A-4FE2-99E4-1B29C35AA247}</Project>
+      <Name>MSE.Services.Documents.Southend.CEDPortal.Models</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\MSE.Services.Documents.Southend.CEDPortal.Repository\MSE.Services.Documents.Southend.CEDPortal.Repository.csproj">
+      <Project>{e9fb4447-7d62-4bc0-96eb-eb7573275021}</Project>
+      <Name>MSE.Services.Documents.Southend.CEDPortal.Repository</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\MSE.Services.Documents.Southend.Common.Model\MSE.Services.Documents.Southend.Common.Model.csproj">
+      <Project>{5D32A272-8A88-454F-A9CE-C96A2DCBAD0C}</Project>
+      <Name>MSE.Services.Documents.Southend.Common.Model</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\MSE.Services.Documents.Southend.Converters\MSE.Services.Documents.Southend.Converters.csproj">
+      <Project>{E586E78F-8052-41A1-9010-C0A4DC8AAF92}</Project>
+      <Name>MSE.Services.Documents.Southend.Converters</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\MSE.Services.Documents.Southend.IOC\MSE.Services.Documents.Southend.IOC.csproj">
+      <Project>{72F4ACA6-A860-4ABE-8FE0-86497853D528}</Project>
+      <Name>MSE.Services.Documents.Southend.IOC</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\MSE.Services.Documents.Southend.K2.Repository\MSE.Services.Documents.Southend.K2.Repository.csproj">
+      <Project>{470165de-8d3e-4e32-a7e3-f571b837fc1c}</Project>
+      <Name>MSE.Services.Documents.Southend.K2.Repository</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\MSE.Services.Documents.Southend.Security\MSE.Services.Documents.Southend.Security.csproj">
+      <Project>{ef060f4b-6a2f-4377-bee4-ddf43aa61d96}</Project>
+      <Name>MSE.Services.Documents.Southend.Security</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
