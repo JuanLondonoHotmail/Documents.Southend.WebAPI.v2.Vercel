@@ -45,6 +45,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MSE.Services.Documents.Sout
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MSB.Services.Documents.API.Contracts", "..\Acute Care Portal\MSB.Services.Documents.API.Contracts\MSB.Services.Documents.API.Contracts.csproj", "{933425CE-69F6-46AD-802D-A51D055A13C2}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MSE.Services.Documents.Southend.CEDM.DataAccess", "MSE.Services.Documents.Southend.CEDM.DataAccess\MSE.Services.Documents.Southend.CEDM.DataAccess.csproj", "{3C6E1A2B-8D4F-4E19-9B7A-5F2C0D8E1A37}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -172,6 +174,12 @@ Global
 		{933425CE-69F6-46AD-802D-A51D055A13C2}.Release|Any CPU.Build.0 = Release|Any CPU
 		{933425CE-69F6-46AD-802D-A51D055A13C2}.UAT|Any CPU.ActiveCfg = Debug|Any CPU
 		{933425CE-69F6-46AD-802D-A51D055A13C2}.UAT|Any CPU.Build.0 = Debug|Any CPU
+		{3C6E1A2B-8D4F-4E19-9B7A-5F2C0D8E1A37}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3C6E1A2B-8D4F-4E19-9B7A-5F2C0D8E1A37}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3C6E1A2B-8D4F-4E19-9B7A-5F2C0D8E1A37}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3C6E1A2B-8D4F-4E19-9B7A-5F2C0D8E1A37}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3C6E1A2B-8D4F-4E19-9B7A-5F2C0D8E1A37}.UAT|Any CPU.ActiveCfg = Release|Any CPU
+		{3C6E1A2B-8D4F-4E19-9B7A-5F2C0D8E1A37}.UAT|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
